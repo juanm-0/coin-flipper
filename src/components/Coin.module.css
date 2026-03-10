@@ -1,4 +1,4 @@
-.coin-container {
+.coinContainer {
   /* Used on the parent. Controls how dramatic a 3D effect looks. Essentially camera distance (lower px = closer)  */
   perspective: 600px; 
   width: 160px;
@@ -13,7 +13,7 @@
   transform-style: preserve-3d;
 }
 
-.coin-face {
+.coinFace {
   /* helps make each face overlap each other */
   position: absolute;
   /* Shorthand for top/right/bottom/left: 0 */
@@ -31,21 +31,21 @@
   border: 6px solid #C9922A;
 }
 
-.coin-face.tails {
+.coinFace.tails {
   /* This initially sets tails to back of the coin */
   transform: rotateY(180deg);
 }
 
-.coin.show-tails {
+.coin.showTails {
   transform: rotateY(180deg);
 }
 
-.coin-emoji {
+.coinEmoji {
   font-size: 3.5rem;
   line-height: 1;
 }
 
-.coin-label {
+.coinLabel {
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -62,7 +62,7 @@ Breakdown:
   - rotateY at 1800 is 5 full rotations
   - forwards will hold final frame on completion
 */
-.coin.flipping {
+.flipping {
   animation: coinFlip 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
@@ -76,7 +76,7 @@ Breakdown:
 /*
   var(--final-rotation) will be set dynamically from the component to hold ending rotation
 */
-.coin.landed {
+.landed {
   animation: landBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 

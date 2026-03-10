@@ -1,5 +1,5 @@
 import type { AnimationPhase, Face } from "../hooks/useGameState";
-import "./Coin.css";
+import styles from "./Coin.module.css";
 
 // Set up Union type
 type CoinProps = {
@@ -12,28 +12,28 @@ export default function Coin({ face, animationPhase }: CoinProps) {
 
   // Build out the class array, filter empty strings (falsy), then join with spaces
   const coinClass = [
-    "coin",
-    animationPhase === "flipping" ? "flipping" : "",
-    animationPhase === "landed" ? "landed" : "",
-    face === "tails" && animationPhase === "idle" ? "show-tails" : "",
+    styles.coin,
+    animationPhase === "flipping" ? styles.flipping : "",
+    animationPhase === "landed" ? styles.landed : "",
+    face === "tails" && animationPhase === "idle" ? styles.showTails : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   // Need to use React.CSSProperties for custom properties. Cast due to TypeScript
   return (
-    <div className="coin-container">
+    <div className={styles.coinContainer}>
       <div
         className={coinClass}
         style={{ "--final-rotation": finalRotation } as React.CSSProperties}
       >
-        <div className="coin-face heads">
-          <span className="coin-emoji">🦅</span>
-          <span className="coin-label">HEADS</span>
+        <div className={`${styles.coinFace} ${styles.heads}`}>
+          <span className={styles.coinEmoji}>🦅</span>
+          <span className={styles.coinLabel}>HEADS</span>
         </div>
-        <div className="coin-face tails">
-          <span className="coin-emoji">🏛️</span>
-          <span className="coin-label">TAILS</span>
+        <div className={`${styles.coinFace} ${styles.tails}`}>
+          <span className={styles.coinEmoji}>🏛️</span>
+          <span className={styles.coinLabel}>TAILS</span>
         </div>
       </div>
     </div>
