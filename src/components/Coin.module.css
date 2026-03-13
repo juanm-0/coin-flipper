@@ -62,15 +62,30 @@ Breakdown:
   - rotateY at 1800 is 5 full rotations
   - forwards will hold final frame on completion
 */
-.flipping {
-  animation: coinFlip 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+/*
+Need to have two animation variants so that the keyframe will rotate to the final result
+*/
+.headsResult {
+  animation: coinFlipHeads 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-@keyframes coinFlip {
-  0% { transform: rotateY(0deg) translateY(0px); }
-  25% { transform: rotateY(540deg) translateY(-60px); }
-  75% { transform: rotateY(1260deg) translateY(-60px); }
+.tailsResult {
+  animation: coinFlipTails 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes coinFlipHeads {
+  0%   { transform: rotateY(0deg)    translateY(0px); }
+  25%  { transform: rotateY(540deg)  translateY(-60px); }
+  75%  { transform: rotateY(1260deg) translateY(-60px); }
   100% { transform: rotateY(1800deg) translateY(0px); }
+}
+
+@keyframes coinFlipTails {
+  0%   { transform: rotateY(0deg)    translateY(0px); }
+  25%  { transform: rotateY(540deg)  translateY(-60px); }
+  75%  { transform: rotateY(1260deg) translateY(-60px); }
+  100% { transform: rotateY(1980deg) translateY(0px); }
 }
 
 /*

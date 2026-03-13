@@ -3,61 +3,50 @@ import { useGameState } from "./hooks/useGameState";
 import styles from "./App.module.css";
 
 export default function App() {
-  const { state, flipCoin, reset } = useGameState();
-  const total = state.wins + state.losses;
+  const { state, flipCoin } = useGameState();
   return (
     <div className={styles.app}>
       <h1 className={styles.title}>Coin Flipper</h1>
 
       <div className={styles.scoreboard}>
-        <div className={`${styles.scoreCard} ${styles.wins}`}>
-          <div className={styles.scoreLabel}>Wins</div>
-          <div className={styles.scoreValue}>{state.wins}</div>
+        <div className={`${styles.scoreCard} ${styles.streak}`}>
+          <div className={styles.scoreLabel}>Streak</div>
+          <div className={styles.scoreValue}>{state.streak}</div>
         </div>
-        <div className={`${styles.scoreCard} ${styles.losses}`}>
-          <div className={styles.scoreLabel}>Losses</div>
-          <div className={styles.scoreValue}>{state.losses}</div>
+        <div className={`${styles.scoreCard} ${styles.best}`}>
+          <div className={styles.scoreLabel}>Best</div>
+          <div className={styles.scoreValue}>{state.best}</div>
         </div>
       </div>
 
-      {/* We can increment key every flip to force a remount of the Coin component */}
+      {/* We removed the key prop because we don't need to remount after every flip */}
       <Coin
-        key={state.wins + state.losses}
-        animationPhase={state.animationPhase}
+        // key={state.streak === 0 ? "reset" : state.streak}
         face={state.lastResult ?? "heads"}
+        animationPhase={state.animationPhase}
+        lastResult={state.lastResult}
       />
 
       <div className={styles.messageArea}>
         {state.message && (
-          <div className={styles.message} key={total}>
+          <div
+            className={styles.message}
+            key={`${state.streak}-${state.lastResult}`}
+          >
             {state.message}
           </div>
         )}
       </div>
 
-      <p className={styles.guessLabel}>Your Pick</p>
-      <div className={styles.guessButtons}>
+      <div className={styles.flipButton}>
         <button
-          className={`${styles.guessBtn} ${styles.heads}`}
-          onClick={() => flipCoin("heads")}
+          className={`${styles.flipButton}`}
+          onClick={() => flipCoin()}
           disabled={state.isFlipping}
         >
-          Heads
-        </button>
-        <button
-          className={`${styles.guessBtn} ${styles.tails}`}
-          onClick={() => flipCoin("tails")}
-          disabled={state.isFlipping}
-        >
-          Tails
+          Flip Me
         </button>
       </div>
-
-      {total > 0 && !state.isFlipping && (
-        <button className={styles.resetBtn} onClick={reset}>
-          Reset Score
-        </button>
-      )}
     </div>
   );
 }

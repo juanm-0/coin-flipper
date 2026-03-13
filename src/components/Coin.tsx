@@ -5,17 +5,22 @@ import styles from "./Coin.module.css";
 type CoinProps = {
   face: Face;
   animationPhase: AnimationPhase;
+  lastResult: Face | null;
 };
 
-export default function Coin({ face, animationPhase }: CoinProps) {
-  const finalRotation = face === "tails" ? "180deg" : "0deg";
-
+export default function Coin({ animationPhase, lastResult }: CoinProps) {
+  const finalRotation = lastResult === "tails" ? "1980deg" : "1800deg";
   // Build out the class array, filter empty strings (falsy), then join with spaces
   const coinClass = [
     styles.coin,
-    animationPhase === "flipping" ? styles.flipping : "",
+    animationPhase === "flipping" && lastResult === "heads"
+      ? styles.headsResult
+      : "",
+    animationPhase === "flipping" && lastResult === "tails"
+      ? styles.tailsResult
+      : "",
     animationPhase === "landed" ? styles.landed : "",
-    face === "tails" && animationPhase === "idle" ? styles.showTails : "",
+    animationPhase === "idle" && lastResult === "tails" ? styles.showTails : "",
   ]
     .filter(Boolean)
     .join(" ");

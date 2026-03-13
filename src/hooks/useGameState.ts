@@ -1,36 +1,35 @@
 import { useReducer } from "react"
 
 export type Face = 'heads' | 'tails'
-
-export type GameState = {
-    wins: number
-    losses: number
-    isFlipping: boolean
-    guess: Face | null
-    lastResult: Face | null
-    message: string | null
-    animationPhase: AnimationPhase
-}
-
+export type AnimationPhase = 'idle' | 'flipping' | 'landed'
 /*
     Discriminated Union for game actions
 */
 export type GameAction = 
-    | { type: 'FLIP_START'; guess: Face }
+    | { type: 'FLIP_START'; result: Face }
     | { type: 'FLIP_END'; result: Face }
     | { type: 'ANIMATION_LAND' }
-    | { type: 'RESET' }
 
-export type AnimationPhase = 'idle' | 'flipping' | 'landed'
+
+export type GameState = {
+    streak: number
+    best: number
+    isFlipping: boolean
+    lastResult: Face | null
+    message: string | null
+    animationPhase: AnimationPhase
+    won: boolean
+}
+
 
 const initialState: GameState = {
-    wins: 0,
-    losses: 0,
+    streak: 0,
+    best: 0,
     isFlipping: false,
-    guess: null,
     lastResult: null,
     message: null,
     animationPhase: 'idle',
+    won: false
 }
 
 function reducer(state: GameState, action: GameAction): GameState {
@@ -39,27 +38,30 @@ function reducer(state: GameState, action: GameAction): GameState {
             return {
                 ...state,
                 isFlipping: true,
-                guess: action.guess,
-                lastResult: null,
+                lastResult: action.result,
                 message: null,
                 animationPhase: 'flipping',
+                won: false,
             }
 
         case 'FLIP_END':
-            const won = action.result === state.guess;
+            const isHeads = action.result === 'heads';
+            const newStreak = isHeads ? state.streak + 1 : 0;
+            const won = newStreak >= 10;
+            const newBest = Math.max(state.best, newStreak);
+
             return {
                 ...state,
                 isFlipping: false,
                 lastResult: action.result,
-                wins: won ? state.wins + 1 : state.wins,
-                losses: won ? state.losses : state.losses + 1,
-                message: won ? ' Congrats' : 'Unlucky',
+                streak: newStreak,
+                best: newBest,
+                message: won ? ' Congrats' : '',
                 animationPhase: 'landed',
+                won,
             }
         case 'ANIMATION_LAND':
             return {...state, animationPhase: 'idle' }
-        case "RESET":
-            return initialState
 
         default:
             return state
@@ -70,14 +72,14 @@ export function useGameState() {
     const [state, dispatch] = useReducer(reducer, initialState);
 
     // We can call this without needing to know about the reducer implementation
-    const flipCoin = (guess: Face) => {
+    const flipCoin = () => {
         if (state.isFlipping) return;
 
         // The outcome will be determined on FLIP_START
         // We just wait for the animation to complete (baed on setTimeout delay)
         const result: Face = Math.random() < 0.5 ? 'heads' : 'tails';
 
-        dispatch({ type: 'FLIP_START', guess });
+        dispatch({ type: 'FLIP_START', result });
 
         setTimeout(() => {
             dispatch({ type: 'FLIP_END', result })
@@ -88,7 +90,5 @@ export function useGameState() {
         }, 1650); // Add 350 for the bounce duration to the flip duration
     }
 
-    const reset = () => dispatch({ type: 'RESET' });
-
-    return { state, flipCoin, reset };
+    return { state, flipCoin };
 }
